@@ -14,8 +14,8 @@ STORY = (
 def checked(text):
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError(f"story must be 1 to {MAX_CHARS} characters")
-    if "\n" in text or not text.strip():
-        raise ValueError("story must be one non-empty line")
+    if "\n" in text or text != text.strip() or not text:
+        raise ValueError("story must be one non-empty line, unpadded")
     return text
 
 
